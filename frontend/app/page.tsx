@@ -1,4 +1,5 @@
 import { App } from '@/components/app/app';
+import { getAvatarPreview } from '@/lib/avatar-preview';
 
 // Token source, in order of precedence: the LiveKit Cloud development token server
 // (LIVEKIT_TOKEN_SERVER_ID), the included token endpoint (LIVEKIT_URL, LIVEKIT_API_KEY,
@@ -9,13 +10,16 @@ const tokenEndpoint = isHomepageAgent
   ? 'https://livekit.com/api/homepage-agent/token'
   : '/api/token';
 
-export default function Page() {
+export default async function Page() {
+  const avatarPreview = await getAvatarPreview();
+
   return (
     <App
       tokenServerId={tokenServerId}
       tokenEndpoint={tokenEndpoint}
       agentName={process.env.AGENT_NAME}
-      isVideoInputSupported={!isHomepageAgent}
+      personaName={process.env.PERSONA_NAME || 'Professor Richard'}
+      avatarPreview={avatarPreview}
     />
   );
 }

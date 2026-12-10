@@ -10,7 +10,8 @@ if (existsSync(rootEnv)) {
 }
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Hide the Next.js dev badge so it doesn't appear in demo recordings.
+  devIndicators: false,
 };
 
 export default nextConfig;

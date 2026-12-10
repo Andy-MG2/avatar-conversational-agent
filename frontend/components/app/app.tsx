@@ -10,6 +10,7 @@ import { ViewController } from '@/components/app/view-controller';
 import { Toaster } from '@/components/ui/sonner';
 import { useAgentErrors } from '@/hooks/useAgentErrors';
 import { useDebugMode } from '@/hooks/useDebug';
+import type { AvatarPreview } from '@/lib/avatar-preview';
 
 const IN_DEVELOPMENT = process.env.NODE_ENV !== 'production';
 
@@ -24,10 +25,17 @@ interface AppProps {
   tokenServerId?: string;
   tokenEndpoint: string;
   agentName?: string;
-  isVideoInputSupported: boolean;
+  personaName: string;
+  avatarPreview: AvatarPreview | null;
 }
 
-export function App({ tokenServerId, tokenEndpoint, agentName, isVideoInputSupported }: AppProps) {
+export function App({
+  tokenServerId,
+  tokenEndpoint,
+  agentName,
+  personaName,
+  avatarPreview,
+}: AppProps) {
   const tokenSource = useMemo(
     () =>
       tokenServerId
@@ -42,7 +50,7 @@ export function App({ tokenServerId, tokenEndpoint, agentName, isVideoInputSuppo
     <AgentSessionProvider session={session}>
       <AppSetup />
       <main className="grid h-svh grid-cols-1 place-content-center">
-        <ViewController isVideoInputSupported={isVideoInputSupported} />
+        <ViewController personaName={personaName} avatarPreview={avatarPreview} />
       </main>
       <StartAudioButton label="Start Audio" />
       <Toaster

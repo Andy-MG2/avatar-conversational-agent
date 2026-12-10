@@ -1,13 +1,12 @@
 'use client';
 
-import { useTheme } from 'next-themes';
 import { AnimatePresence, motion } from 'motion/react';
-import { useAgent, useSessionContext } from '@livekit/components-react';
-import { AgentSessionView_01 } from '@/components/agents-ui/blocks/agent-session-view-01';
+import { useSessionContext } from '@livekit/components-react';
+import { CallView } from '@/components/app/call-view';
 import { WelcomeView } from '@/components/app/welcome-view';
+import type { AvatarPreview } from '@/lib/avatar-preview';
 
 const MotionWelcomeView = motion.create(WelcomeView);
-const MotionSessionView = motion.create(AgentSessionView_01);
 
 const VIEW_MOTION_PROPS = {
   variants: {
@@ -28,13 +27,12 @@ const VIEW_MOTION_PROPS = {
 };
 
 interface ViewControllerProps {
-  isVideoInputSupported: boolean;
+  personaName: string;
+  avatarPreview: AvatarPreview | null;
 }
 
-export function ViewController({ isVideoInputSupported }: ViewControllerProps) {
+export function ViewController({ personaName, avatarPreview }: ViewControllerProps) {
   const { isConnected, start } = useSessionContext();
-  const agent = useAgent();
-  const { resolvedTheme } = useTheme();
 
   return (
     <AnimatePresence mode="wait">
@@ -43,29 +41,17 @@ export function ViewController({ isVideoInputSupported }: ViewControllerProps) {
         <MotionWelcomeView
           key="welcome"
           {...VIEW_MOTION_PROPS}
-          startButtonText="Start call"
+          personaName={personaName}
+          avatarPreview={avatarPreview}
+          startButtonText="Join call"
           onStartCall={start}
         />
       )}
-      {/* Session view */}
+      {/* Call view */}
       {isConnected && (
-        <MotionSessionView
-          key="session-view"
-          {...VIEW_MOTION_PROPS}
-          preConnectMessage={
-            agent.isConnected ? 'Agent is listening, ask it a question' : 'Waiting for agent'
-          }
-          controls={{
-            leave: true,
-            microphone: true,
-            chat: true,
-            camera: isVideoInputSupported,
-            screenShare: isVideoInputSupported,
-          }}
-          isPreConnectBufferEnabled={true}
-          themeMode={resolvedTheme === 'dark' ? 'dark' : 'light'}
-          className="fixed inset-0"
-        />
+        <motion.div key="call-view" {...VIEW_MOTION_PROPS}>
+          <CallView personaName={personaName} avatarPreview={avatarPreview} />
+        </motion.div>
       )}
     </AnimatePresence>
   );

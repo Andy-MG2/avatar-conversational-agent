@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="870" viewBox="0 0 1120 870" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a8a59b"/>
+    </marker>
+    <style>
+      .box { fill: #ffffff; stroke: #d6d3cb; stroke-width: 2; }
+      .line { stroke: #a8a59b; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .title { font-size: 19px; font-weight: 600; fill: #1f1f1f; text-anchor: middle; }
+      .sub { font-size: 16px; fill: #555; text-anchor: middle; }
+      .label { font-size: 16px; fill: #555; }
+    </style>
+  </defs>
+
+  <rect width="1120" height="870" fill="#ffffff"/>
+
+  <text x="20" y="38" font-size="21" font-weight="600" fill="#1f1f1f">One LiveKit room carries every stream; each stage streams to the next</text>
+
+  <!-- LiveKit room -->
+  <rect x="20" y="70" width="1080" height="72" rx="12" fill="#e8eef9" stroke="#3b6fd4" stroke-width="2.5"/>
+  <text x="560" y="113" class="title">LiveKit Cloud room · SFU, WebRTC over UDP, edge servers</text>
+
+  <!-- Browser -->
+  <path class="line" d="M115,190 L115,146"/>
+  <path class="line" d="M200,146 L200,188"/>
+  <rect x="20" y="192" width="265" height="132" rx="10" class="box"/>
+  <text x="152" y="228" class="title">Browser</text>
+  <text x="152" y="256" class="sub">Next.js video-call UI</text>
+  <text x="152" y="280" class="sub">sends mic audio</text>
+  <text x="152" y="304" class="sub">plays avatar video</text>
+
+  <!-- Agent worker -->
+  <rect x="335" y="192" width="450" height="660" rx="12" class="box"/>
+  <text x="360" y="230" font-size="19" font-weight="600" fill="#1f1f1f">Agent worker · LiveKit Agents</text>
+
+  <path class="line" d="M712,146 L712,252"/>
+  <text x="724" y="178" class="label">user audio</text>
+
+  <rect x="360" y="256" width="400" height="84" rx="10" class="box"/>
+  <text x="560" y="291" class="title">Silero VAD</text>
+  <text x="560" y="318" class="sub">speech vs silence; detects barge-in</text>
+  <path class="line" d="M560,340 L560,372"/>
+
+  <rect x="360" y="376" width="400" height="84" rx="10" class="box"/>
+  <text x="560" y="411" class="title">LiveKit turn detector</text>
+  <text x="560" y="438" class="sub">ends the turn from meaning and sound</text>
+  <path class="line" d="M560,460 L560,492"/>
+
+  <rect x="360" y="496" width="400" height="84" rx="10" class="box"/>
+  <text x="560" y="531" class="title">STT · Deepgram Nova-3</text>
+  <text x="560" y="558" class="sub">streams partial transcripts</text>
+  <path class="line" d="M560,580 L560,612"/>
+
+  <rect x="360" y="616" width="400" height="84" rx="10" class="box"/>
+  <text x="560" y="651" class="title">LLM · GPT-4.1 mini</text>
+  <text x="560" y="678" class="sub">streams tokens as they generate</text>
+  <path class="line" d="M560,700 L560,732"/>
+
+  <rect x="360" y="736" width="400" height="84" rx="10" class="box"/>
+  <text x="560" y="771" class="title">TTS · Cartesia Sonic-3</text>
+  <text x="560" y="798" class="sub">streams audio chunks to the avatar</text>
+
+  <!-- Anam -->
+  <path class="line" d="M760,778 L826,778"/>
+  <rect x="830" y="726" width="270" height="104" rx="10" class="box"/>
+  <text x="965" y="760" class="title">Anam avatar</text>
+  <text x="965" y="787" class="sub">takes the TTS audio</text>
+  <text x="965" y="811" class="sub">renders lip-sync video</text>
+
+  <path class="line" d="M965,726 L965,146"/>
+  <text x="977" y="440" class="label">video</text>
+</svg>
